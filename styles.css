@@ -303,3 +303,17 @@ h1{font-weight:600;letter-spacing:-.03em}
 .legal a{color:var(--acc)}
 ::selection{background:var(--acc2)}
 :focus-visible{outline-color:var(--acc)}
+
+/* v6: two business pillars */
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pl{position:relative;display:block;padding:clamp(26px,3.5vw,40px);border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);transition:border-color .3s,background .3s}
+.pl:hover{border-color:var(--line2);background:#121715}
+.pl .pn{display:block;font-size:13px;color:var(--dim);margin-bottom:22px}
+.pl .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:22px;background:rgba(127,174,116,.08);border:1px solid rgba(127,174,116,.18)}
+.pl .ic svg{width:26px;height:26px;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pl h3{font-size:clamp(22px,2.4vw,28px)}
+.pl p{color:var(--mute);max-width:480px}
+.pl .more{display:inline-flex;align-items:center;gap:8px;color:var(--acc);font-weight:600;font-size:15px;margin-top:6px}
+.pl .more svg{width:16px;height:16px;transition:transform .2s}
+.pl:hover .more svg{transform:translateX(3px)}
+@media(max-width:760px){.pillars{grid-template-columns:1fr}}
