@@ -38,8 +38,8 @@
       const note = document.getElementById('cnote');
       if (!v('name') || !v('email') || !v('message')) { note.textContent = 'Please add your name, email and a short message.'; return; }
       const body = `Name: ${v('name')}\nEmail: ${v('email')}\nOrganisation: ${v('org')}\nArea of interest: ${v('topic')}\n\n${v('message')}`;
-      location.href = 'mailto:info@fartiyalenergy.com?subject=' + encodeURIComponent('Enquiry: ' + v('topic')) + '&body=' + encodeURIComponent(body);
-      note.textContent = 'Your email app should now open with your message. If it does not, write to info@fartiyalenergy.com.';
+      location.href = 'mailto:team@fartiyalenergy.com?subject=' + encodeURIComponent('Enquiry: ' + v('topic')) + '&body=' + encodeURIComponent(body);
+      note.textContent = 'Your email app should now open with your message. If it does not, write to team@fartiyalenergy.com.';
     });
   }
 })();
