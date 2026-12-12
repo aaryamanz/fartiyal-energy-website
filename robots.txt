@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fartiyalenergy.com/sitemap.xml
