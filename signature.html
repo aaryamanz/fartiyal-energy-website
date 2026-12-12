@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Email signature | Fartiyal Energy</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:#10231a;font:16px/1.55 Inter,system-ui,sans-serif}
+.w{max-width:980px;margin:0 auto;padding:40px 20px 80px}
+h1{font:800 32px/1.1 Manrope,sans-serif;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:#4a5d52;margin:0 0 28px}
+.g{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:800px){.g{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid #dfe8e2;border-radius:16px;padding:22px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;margin-bottom:14px}
+input{font:16px Inter,sans-serif;padding:11px 13px;border:1px solid #cbd8cf;border-radius:10px;width:100%}
+input:focus{outline:0;border-color:#52A03E;box-shadow:0 0 0 3px rgba(82,160,62,.2)}
+.prev{background:#fff;border:1px solid #dfe8e2;border-radius:16px;padding:32px;overflow-x:auto}
+.mock{color:#555;font:14px Arial,sans-serif;margin-bottom:22px}
+button{font:600 15px Inter,sans-serif;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:linear-gradient(135deg,#5bb247,#2f8a4a);color:#fff;cursor:pointer;margin-top:20px}
+button:focus-visible{outline:3px solid #9be27f;outline-offset:2px}
+#ok{margin-left:12px;color:#2f8a4a;font-weight:600;font-size:14px}
+ol{padding-left:1.2em;color:#33463b}
+ol li{margin:6px 0}
+h2{font:700 20px Manrope,sans-serif;margin:34px 0 8px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Your email signature</h1>
+  <p class="sub">Fill in your details, click <b>Copy signature</b>, then paste it into Outlook.</p>
+  <div class="g">
+    <div class="box">
+      <label>Name<input id="n" value="Fartiyal Energy Team"></label>
+      <label>Job title<input id="t" value=""></label>
+      <label>Phone<input id="p" value="" placeholder="e.g. +91 98xxx xxxxx"></label>
+      <label>Email<input id="e" value="team@fartiyalenergy.com"></label>
+      <label>Address<input id="a" value="Noida, Uttar Pradesh, India"></label>
+    </div>
+    <div>
+      <div class="prev">
+        <div class="mock">Best regards,</div>
+        <div id="sig"></div>
+      </div>
+      <button id="copy" type="button">Copy signature</button><span id="ok" role="status"></span>
+    </div>
+  </div>
+
+  <h2>Add it to Outlook on the web (outlook.office.com)</h2>
+  <ol>
+    <li>Click the <b>gear icon</b> (Settings) at the top right, then <b>Account → Signatures</b>.</li>
+    <li>Click <b>+ New signature</b> and name it "Fartiyal Energy".</li>
+    <li>Click inside the big box and paste with <b>Ctrl+V</b> (Windows) or <b>Cmd+V</b> (Mac).</li>
+    <li>Under <b>Choose default signatures</b>, set it for <b>new messages</b> and <b>replies/forwards</b>.</li>
+    <li>Click <b>Save</b>.</li>
+  </ol>
+  <h2>Outlook app on Mac or Windows</h2>
+  <ol>
+    <li><b>Mac:</b> Outlook → Settings → Signatures → + → paste → close the window to save.</li>
+    <li><b>Windows:</b> File → Options → Mail → Signatures → New → paste → OK.</li>
+    <li>If the logo doesn't appear in the app, paste into Outlook on the web first; it syncs to the apps.</li>
+  </ol>
+  <h2>iPhone / Android Outlook app</h2>
+  <ol><li>The mobile app only allows plain text. Use: your name, Fartiyal Energy Private Limited, and fartiyalenergy.com.</li></ol>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function build(){
+  const n=esc($('n').value.trim()),t=esc($('t').value.trim()),p=esc($('p').value.trim()),e=esc($('e').value.trim()),a=esc($('a').value.trim());
+  const tel=p.replace(/[^+\d]/g,'');
+  const row=(label,val)=>val?`<tr><td style="padding:1px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:#5b6b62;"><span style="color:#52A03E;font-weight:bold;">${label}</span>&nbsp;&nbsp;${val}</td></tr>`:'';
+  return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;">
+<tr>
+<td style="padding:0 18px 0 0;vertical-align:middle;border-right:2px solid #52A03E;">
+<a href="https://fartiyalenergy.com" style="text-decoration:none;"><img src="https://fartiyalenergy.com/assets/email-logo.png" width="220" height="38" alt="Fartiyal Energy Private Limited" style="display:block;border:0;width:220px;height:38px;"></a>
+</td>
+<td style="padding:0 0 0 18px;vertical-align:middle;">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+<tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:20px;font-weight:bold;color:#0A3A26;">${n}</td></tr>
+${t?`<tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:#5b6b62;padding-bottom:4px;">${t}, Fartiyal Energy Private Limited</td></tr>`:`<tr><td style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:#5b6b62;padding-bottom:4px;">Fartiyal Energy Private Limited</td></tr>`}
+${row('T',p?`<a href="tel:${tel}" style="color:#5b6b62;text-decoration:none;">${p}</a>`:'')}
+${row('E',e?`<a href="mailto:${e}" style="color:#5b6b62;text-decoration:none;">${e}</a>`:'')}
+${row('W','<a href="https://fartiyalenergy.com" style="color:#5b6b62;text-decoration:none;">fartiyalenergy.com</a>')}
+${row('A',a)}
+</table>
+</td>
+</tr>
+</table>`;
+}
+function render(){$('sig').innerHTML=build();$('ok').textContent=''}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',render));
+render();
+$('copy').addEventListener('click',async()=>{
+  const html=build(), text=$('sig').innerText;
+  try{
+    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);
+    $('ok').textContent='Copied. Now paste it into Outlook.';
+  }catch(err){
+    const r=document.createRange();r.selectNodeContents($('sig'));const s=getSelection();s.removeAllRanges();s.addRange(r);
+    try{document.execCommand('copy');$('ok').textContent='Copied. Now paste it into Outlook.'}catch(e){$('ok').textContent='Press Ctrl+C / Cmd+C to copy the selected signature.'}
+  }
+});
+}
+</script>
+</body>
+</html>
