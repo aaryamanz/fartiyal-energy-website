@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fartiyal Energy</title>
+<meta name="claude:search" content="Company website for Fartiyal Energy Private Limited, an Indian bioenergy and agri-inputs company. Visitors read about its work in biomass supply, compressed biogas, organic fertilisers, consultancy and trading, then get in touch through a contact form. Deep forest green and fresh green brand colours with an illustrated farm-to-energy cycle.">
+<meta name="description" content="Fartiyal Energy Private Limited turns agricultural residue and organic waste into clean energy and organic fertiliser. Biomass supply, compressed biogas (CBG), fertilisers, consultancy and trading.">
+<meta property="og:title" content="Fartiyal Energy Private Limited">
+<meta property="og:description" content="From farm residue to clean energy and healthier soil.">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--deep:#0E4B30;--fresh:#52A03E;--sun:#F2B632;
+--bg:light-dark(#ffffff,#0a1f15);--soft:light-dark(#eef5ea,#10291c);
+--ink:light-dark(#10231a,#e6f0e8);--mute:light-dark(#4a5d52,#a9bdb0);
+--line:light-dark(#d6e4d3,#1f3f2d);--card:light-dark(#ffffff,#123222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;color:var(--deep)}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#bfe3b2}}
+:root[data-theme=dark] h2{color:#bfe3b2}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand img{height:50px;width:auto}
+.brand .w{display:none}
+:root[data-theme=dark] .brand .c{display:none}:root[data-theme=dark] .brand .w{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .brand .c{display:none}:root:not([data-theme=light]) .brand .w{display:block}}
+nav{display:flex;gap:4px;align-items:center}
+nav a{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px}
+nav a:hover{background:var(--soft)}
+nav a.btn{background:var(--deep);color:#fff;padding:10px 18px}
+nav a.btn:hover{background:var(--fresh)}
+@media(max-width:760px){nav a:not(.btn){display:none}.brand img{height:34px}}
+
+/* hero */
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-block:clamp(48px,7vw,96px)}
+.hero p{font-size:18.5px;color:#d7eacf}
+.hero .lead{color:#9fd88a;font-weight:600;margin-bottom:12px;font-family:Montserrat,sans-serif}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none}
+.cta .p{background:var(--fresh);color:#fff}.cta .p:hover{background:#63b54d}
+.cta .s{border:1.5px solid #8fc57d;color:#fff}.cta .s:hover{background:#ffffff14}
+.hero svg{width:100%;height:auto;border-radius:18px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* sections */
+section{padding-block:clamp(56px,8vw,104px)}
+.intro{max-width:760px;margin-bottom:40px}
+.intro p{font-size:18px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card p{color:var(--mute);margin:0;font-size:15.5px}
+.ico{width:52px;height:52px;border-radius:12px;background:var(--soft);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:28px;height:28px;stroke:var(--fresh);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.cycle{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;margin-top:12px}
+.step{position:relative;padding:0 22px 0 0}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--deep);color:#fff;font:700 18px Montserrat,sans-serif;margin-bottom:16px;position:relative;z-index:1}
+.step::after{content:"";position:absolute;top:22px;left:44px;right:0;height:2px;background:var(--fresh)}
+.step:last-child::after{display:none}
+.step p{color:var(--mute);font-size:15.5px}
+@media(max-width:800px){.steps{grid-template-columns:1fr;gap:28px}.step::after{display:none}}
+
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+.about .mark{background:var(--deep);border-radius:24px;padding:48px;display:grid;place-items:center}
+.about .mark img{width:min(260px,70%);filter:drop-shadow(0 8px 24px #0006);background:#fff;border-radius:24px;padding:28px}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;margin-top:24px}
+.vals div{border-left:3px solid var(--fresh);padding-left:14px}
+.vals b{display:block;font-family:Montserrat,sans-serif}
+.vals span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+
+.contact{background:var(--deep);color:#fff}
+.contact h2{color:#fff!important}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px}
+.contact p{color:#d7eacf}
+.info{display:grid;gap:14px;margin-top:24px}
+.info div{display:flex;gap:12px;align-items:flex-start}
+.info b{display:block;font-family:Montserrat,sans-serif;font-size:14px;color:#9fd88a}
+form{background:#fff;color:#10231a;border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border:1.5px solid #cfdccb;border-radius:10px;background:#fff;color:#10231a;width:100%}
+input:focus,select:focus,textarea:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+textarea{min-height:120px;resize:vertical}
+form button{min-height:50px;border:0;border-radius:10px;background:var(--fresh);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+form button:hover{background:var(--deep)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+#note{font-size:14px;color:#4a5d52;margin:0}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+
+footer{background:#082a1b;color:#a9c7b2;padding:32px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer img{height:46px;width:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Fartiyal Energy home">
+      <img class="c" src="assets/logo.png" alt="Fartiyal Energy Private Limited">
+      <img class="w" src="assets/logo-white.png" alt="Fartiyal Energy Private Limited">
+    </a>
+    <nav>
+      <a href="#services">What we do</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a class="btn" href="#contact">Contact us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="lead">Bioenergy · Biomass · Organic fertilisers</div>
+      <h1>From farm residue to clean energy and healthier soil</h1>
+      <p>Fartiyal Energy turns crop residue and organic waste into compressed biogas and organic fertiliser, and helps partners build the supply chains and projects that make it work.</p>
+      <div class="cta">
+        <a class="p" href="#contact">Talk to us</a>
+        <a class="s" href="#services">Explore our work</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 600 440" role="img" aria-label="Illustration: crop residue from farms goes to a biogas plant, which produces clean gas and organic fertiliser that returns to the fields">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c6a45"/><stop offset="1" stop-color="#2d8a55"/></linearGradient>
+        <marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F2B632"/></marker>
+      </defs>
+      <rect width="600" height="440" fill="url(#sky)"/>
+      <circle cx="510" cy="74" r="38" fill="#F2B632"/>
+      <circle cx="510" cy="74" r="54" fill="#F2B632" opacity=".18"/>
+      <path d="M0 300 C120 270 220 290 320 280 S500 260 600 285 V440 H0Z" fill="#3f8f3a"/>
+      <path d="M0 340 C150 320 300 345 600 325 V440 H0Z" fill="#52A03E"/>
+      <g stroke="#9fd88a" stroke-width="3" opacity=".7">
+        <path d="M20 400 L150 335"/><path d="M60 420 L190 345"/><path d="M110 440 L230 352"/><path d="M170 440 L270 356"/>
+      </g>
+      <!-- wheat -->
+      <g fill="#F2D27A" stroke="#c9a94d" stroke-width="1">
+        <g transform="translate(46 300)"><path d="M0 40 V0" stroke="#c9a94d" stroke-width="2"/><ellipse cx="0" cy="0" rx="4" ry="9"/><ellipse cx="-5" cy="10" rx="3.5" ry="7" transform="rotate(-25 -5 10)"/><ellipse cx="5" cy="10" rx="3.5" ry="7" transform="rotate(25 5 10)"/></g>
+        <g transform="translate(76 292)"><path d="M0 44 V0" stroke="#c9a94d" stroke-width="2"/><ellipse cx="0" cy="0" rx="4" ry="9"/><ellipse cx="-5" cy="10" rx="3.5" ry="7" transform="rotate(-25 -5 10)"/><ellipse cx="5" cy="10" rx="3.5" ry="7" transform="rotate(25 5 10)"/></g>
+        <g transform="translate(106 302)"><path d="M0 38 V0" stroke="#c9a94d" stroke-width="2"/><ellipse cx="0" cy="0" rx="4" ry="9"/><ellipse cx="-5" cy="10" rx="3.5" ry="7" transform="rotate(-25 -5 10)"/><ellipse cx="5" cy="10" rx="3.5" ry="7" transform="rotate(25 5 10)"/></g>
+      </g>
+      <!-- bales -->
+      <g><rect x="40" y="232" width="62" height="40" rx="8" fill="#E2B94E"/><path d="M48 240h46M48 252h46M48 264h46" stroke="#b98f2a" stroke-width="2"/>
+         <rect x="108" y="244" width="52" height="34" rx="8" fill="#d6aa3e"/><path d="M114 252h40M114 262h40M114 272h40" stroke="#a88026" stroke-width="2"/></g>
+      <text x="100" y="222" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-size="15" font-weight="700">Crop residue</text>
+      <!-- truck arrow -->
+      <path d="M170 250 C210 230 230 225 262 228" fill="none" stroke="#F2B632" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#ar)"/>
+      <!-- plant -->
+      <g>
+        <rect x="270" y="236" width="190" height="56" rx="6" fill="#e8f1e4"/>
+        <path d="M282 236 a40 40 0 0 1 80 0z" fill="#ffffff" stroke="#0E4B30" stroke-width="3"/>
+        <path d="M368 236 a40 40 0 0 1 80 0z" fill="#ffffff" stroke="#0E4B30" stroke-width="3"/>
+        <rect x="282" y="236" width="80" height="44" fill="#cfe3c8" stroke="#0E4B30" stroke-width="3"/>
+        <rect x="368" y="236" width="80" height="44" fill="#cfe3c8" stroke="#0E4B30" stroke-width="3"/>
+        <rect x="462" y="190" width="18" height="102" rx="4" fill="#0E4B30"/>
+        <path d="M322 196 v-26 h146 v20" fill="none" stroke="#0E4B30" stroke-width="5"/>
+      </g>
+      <text x="365" y="314" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-size="15" font-weight="700">Biogas plant</text>
+      <!-- outputs -->
+      <g>
+        <rect x="476" y="118" width="96" height="40" rx="20" fill="#ffffff"/>
+        <text x="524" y="143" text-anchor="middle" fill="#0E4B30" font-family="Montserrat,sans-serif" font-size="14" font-weight="800">CBG fuel</text>
+        <path d="M472 186 C480 176 490 168 500 162" fill="none" stroke="#F2B632" stroke-width="4" marker-end="url(#ar)"/>
+      </g>
+      <g>
+        <rect x="476" y="356" width="104" height="46" rx="10" fill="#7a5a32"/>
+        <path d="M486 356 l10 -14 h64 l10 14z" fill="#94713f"/>
+        <text x="528" y="384" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-size="13" font-weight="700">Organic manure</text>
+        <path d="M450 296 C470 320 490 334 508 348" fill="none" stroke="#F2B632" stroke-width="4" marker-end="url(#ar)"/>
+      </g>
+      <!-- back to fields -->
+      <path d="M470 400 C380 432 230 432 140 392" fill="none" stroke="#F2B632" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#ar)"/>
+      <text x="300" y="412" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="13" font-weight="600">Nutrients return to the soil</text>
+    </svg>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="intro">
+      <h2>What we do</h2>
+      <p>We work across the bioenergy value chain, from sourcing feedstock on the farm to delivering fuel, fertiliser and expert advice.</p>
+    </div>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section id="how" class="cycle">
+  <div class="wrap">
+    <div class="intro">
+      <h2>How it works</h2>
+      <p>A circular model: waste that would otherwise be burned or dumped becomes energy, and what is left goes back into the land.</p>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <div>
+      <h2>About Fartiyal Energy</h2>
+      <p>Fartiyal Energy Private Limited is a new Indian company focused on renewable energy from biomass. We believe agricultural residue and organic waste are a resource: handled well, they cut stubble burning and landfill, give farmers another source of income, and produce clean fuel and natural fertiliser.</p>
+      <p>We bring together feedstock supply, processing, trading and consultancy so that projects in compressed biogas, bioenergy and organic fertilisers can get off the ground and run reliably.</p>
+      <div class="vals">
+        <div><b>Circular</b><span>Waste in, energy and fertiliser out</span></div>
+        <div><b>Farmer first</b><span>Fair sourcing from local growers</span></div>
+        <div><b>Compliant</b><span>Working within every licence and regulation</span></div>
+      </div>
+    </div>
+    <div class="mark"><img src="assets/mark.png" alt="Fartiyal Energy F emblem"></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's work together</h2>
+      <p>Whether you supply biomass, run a CBG or bioenergy project, need organic fertilisers, or want advice on a new plant, we would like to hear from you.</p>
+      <div class="info">
+        <div><div><b>Email</b><a href="mailto:aaryaman@fartiyalenergy.com">aaryaman@fartiyalenergy.com</a></div></div>
+        <div><div><b>Location</b>New Delhi, India</div></div>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div class="row2">
+        <label>Your name<input id="n" name="name" required autocomplete="name"></label>
+        <label>Email<input id="e" name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="row2">
+        <label>Company<input id="c" name="company" autocomplete="organization"></label>
+        <label>Interested in
+          <select id="t" name="topic">
+            <option>Biomass supply</option><option>Compressed biogas (CBG)</option><option>Organic fertilisers</option><option>Consultancy</option><option>Trading / import / export</option><option>Something else</option>
+          </select>
+        </label>
+      </div>
+      <label>Message<textarea id="m" name="message" required></textarea></label>
+      <button type="submit">Send message</button>
+      <p id="note">This opens your email app with the message ready to send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-white.png" alt="Fartiyal Energy Private Limited">
+    <span>© <span id="yr">2026</span> Fartiyal Energy Private Limited. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+{
+const I={
+  leaf:'<path d="M5 19c8 0 14-6 14-14C11 5 5 11 5 19z"/><path d="M5 19l8-8"/>',
+  flame:'<path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z"/>',
+  truck:'<path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'
+};
+const svc=[
+  ['flame','Bioenergy and CBG','Supporting compressed biogas (CBG), biogas and biofuel projects with feedstock, offtake and project know-how.'],
+  ['truck','Biomass and feedstock','Collection, aggregation, processing, storage and transport of crop residue, organic and animal waste for energy and fertiliser plants.'],
+  ['leaf','Organic fertilisers','Fermented organic manure (solid and liquid), biofertilisers, compost, soil conditioners and bio-stimulants for healthier soil.'],
+  ['chat','Consultancy','Feasibility studies, technical and commercial advice, implementation and operations support for renewable energy, CBG, green hydrogen and waste projects.'],
+  ['globe','Trading, import and export','Domestic and international trade in biofuels, fertilisers, agricultural inputs, biomass, machinery and related equipment.']
+];
+document.getElementById('svc').innerHTML=svc.map(([i,t,d])=>`<div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+const steps=[
+  ['Collect','We source crop residue and organic waste from farms, mandis and local bodies.'],
+  ['Process','Feedstock is cleaned, stored and supplied to biogas and CBG plants.'],
+  ['Produce','Plants generate clean compressed biogas for vehicles and industry.'],
+  ['Return','The leftover slurry becomes organic manure that enriches the soil.']
+];
+document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div class="step"><h3>${t}</h3><p>${d}</p></div>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+const f=document.getElementById('f'),note=document.getElementById('note');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('n')||!v('e')||!v('m')){note.textContent='Please fill in your name, email and message.';return}
+  const body=`Name: ${v('n')}\nEmail: ${v('e')}\nCompany: ${v('c')}\nInterested in: ${v('t')}\n\n${v('m')}`;
+  location.href='mailto:aaryaman@fartiyalenergy.com?subject='+encodeURIComponent('Website enquiry: '+v('t'))+'&body='+encodeURIComponent(body);
+  note.textContent='Your email app should open now. If it does not, write to aaryaman@fartiyalenergy.com.';
+});
+}
+</script>
+</body>
+</html>
