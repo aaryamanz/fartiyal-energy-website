@@ -190,3 +190,61 @@ section{padding:clamp(72px,10vw,128px) 0}
 .cl span{color:var(--mute);font-size:15px}
 @media(max-width:900px){.clients{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.clients{grid-template-columns:1fr}}
+
+/* v4: aurora, orbit lifecycle, sectors, stagger */
+.hero{position:relative;overflow:hidden}
+.aur{position:absolute;inset:-20% -10% auto -10%;height:120%;pointer-events:none;z-index:-1;filter:blur(60px);opacity:.55}
+.aur i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 18s ease-in-out infinite alternate}
+.aur i:nth-child(1){width:520px;height:520px;left:55%;top:-5%;background:radial-gradient(circle,rgba(82,160,62,.55),transparent 65%)}
+.aur i:nth-child(2){width:420px;height:420px;left:70%;top:35%;background:radial-gradient(circle,rgba(63,193,160,.35),transparent 65%);animation-duration:24s;animation-delay:-6s}
+.aur i:nth-child(3){width:600px;height:600px;left:-10%;top:10%;background:radial-gradient(circle,rgba(14,75,48,.8),transparent 65%);animation-duration:30s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.08)}100%{transform:translate(30px,-20px) scale(.95)}}
+
+.orbit{position:relative;aspect-ratio:1;max-width:440px;margin:0 auto}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%}
+.orbit .arc{transition:stroke-dashoffset 1.1s cubic-bezier(.6,.05,.2,1)}
+.orbit .spin{transform-origin:200px 200px;transition:transform 1.1s cubic-bezier(.6,.05,.2,1)}
+.on{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;color:var(--mute);font:600 12.5px Inter,sans-serif}
+.on i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#0a1a12;border:1px solid var(--line2);transition:all .5s}
+.on i svg{position:static;width:20px;height:20px;stroke:var(--mute);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.on span{background:rgba(5,14,9,.8);padding:2px 8px;border-radius:999px;transition:color .5s}
+.on.done i{border-color:rgba(155,226,127,.35)}
+.on.done i svg{stroke:#9be27f}
+.on.act i{background:linear-gradient(135deg,#5bb247,#2f8a4a);border-color:transparent;box-shadow:0 0 0 6px rgba(82,160,62,.18),0 0 30px rgba(82,160,62,.5);transform:scale(1.08)}
+.on.act i svg{stroke:#fff}
+.on.act span{color:#fff}
+.oc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52%;text-align:center}
+.oc small{display:block;font-size:12px;color:var(--g3);font-weight:600;margin-bottom:6px}
+.oc b{display:block;font-family:Manrope,sans-serif;font-size:clamp(17px,2vw,21px);color:#fff;line-height:1.2;margin-bottom:6px}
+.oc p{font-size:13px;line-height:1.5;color:var(--mute);margin:0}
+.oc.sw b,.oc.sw p,.oc.sw small{animation:fadeup .6s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:480px){.oc p{display:none}.on span{font-size:11px}.on i{width:40px;height:40px}}
+
+.sect{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:20px;align-items:stretch}
+.tabs{display:grid;gap:8px;align-content:start}
+.tb{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:600 15.5px Inter,sans-serif;cursor:pointer;transition:all .3s;min-height:56px;position:relative;overflow:hidden}
+.tb i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.04)}
+.tb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tb:hover{color:#fff;border-color:var(--line2)}
+.tb[aria-selected=true]{color:#fff;border-color:rgba(155,226,127,.35);background:linear-gradient(135deg,rgba(82,160,62,.18),rgba(63,193,160,.06))}
+.tb[aria-selected=true] i{background:linear-gradient(135deg,#5bb247,#2f8a4a);color:#fff}
+.tb::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--grad)}
+.tb[aria-selected=true].run::after{animation:bar 7s linear forwards}
+@keyframes bar{to{width:100%}}
+.panels{position:relative;border:1px solid var(--line2);border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));overflow:hidden;min-height:420px}
+.panels::before{content:"";position:absolute;width:420px;height:420px;right:-140px;top:-160px;background:radial-gradient(circle,rgba(82,160,62,.35),transparent 65%)}
+.tp{position:relative;padding:clamp(26px,4vw,44px)}
+.tp.act .tpi>*{animation:fadeup .6s cubic-bezier(.2,.7,.2,1) both}
+.tp.act .tpi>*:nth-child(2){animation-delay:.06s}.tp.act .tpi>*:nth-child(3){animation-delay:.12s}.tp.act .tpi>*:nth-child(4){animation-delay:.18s}.tp.act .tpi>*:nth-child(5){animation-delay:.24s}
+.big{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;margin-bottom:24px;background:linear-gradient(135deg,rgba(82,160,62,.3),rgba(63,193,160,.1));border:1px solid rgba(155,226,127,.3)}
+.big svg{width:30px;height:30px;stroke:#9be27f;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tp h3{font-size:clamp(24px,2.6vw,32px)}
+.tp p{color:var(--mute);font-size:17px;max-width:560px}
+.tp ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px}
+.tp li{display:flex;gap:12px;align-items:center;color:#dfe9e2}
+.tp li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:rgba(82,160,62,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%239be27f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+@media(max-width:860px){.sect{grid-template-columns:1fr}.tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.tb{flex:none;scroll-snap-align:start}.panels{min-height:0}}
+
+.rv{transition-delay:var(--d,0ms)}
+@media(prefers-reduced-motion:reduce){.aur i{animation:none}.tb::after{display:none}}

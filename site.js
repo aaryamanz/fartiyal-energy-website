@@ -25,6 +25,63 @@
     c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
 
+
+  // ---- lifecycle orbit ----
+  const orb = document.getElementById('orbit');
+  if (orb) {
+    const st = JSON.parse(document.getElementById('stages').textContent);
+    const btns = [...orb.querySelectorAll('.on')], arc = orb.querySelector('.arc'), spin = orb.querySelector('.spin');
+    const C = +arc.dataset.c, n = st.length, oc = orb.querySelector('.oc');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, turns = 0, timer;
+    const show = k => {
+      if (k < i) turns++;            // wrapped around: keep spinning forward
+      i = k;
+      btns.forEach((b, j) => { b.classList.toggle('act', j === k); b.classList.toggle('done', j < k); });
+      arc.style.strokeDashoffset = C * (1 - (k + 1) / n);
+      spin.style.transform = `rotate(${(turns * 360) + k * 360 / n}deg)`;
+      document.getElementById('o-k').textContent = `Stage ${k + 1} of ${n}`;
+      document.getElementById('o-t').textContent = st[k].t;
+      document.getElementById('o-d').textContent = st[k].d;
+      oc.classList.remove('sw'); void oc.offsetWidth; oc.classList.add('sw');
+    };
+    const play = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((i + 1) % n), 3400); };
+    btns.forEach((b, j) => b.addEventListener('click', () => { show(j); play(); }));
+    orb.addEventListener('mouseenter', () => clearInterval(timer));
+    orb.addEventListener('mouseleave', play);
+    show(0); play();
+  }
+
+  // ---- sector tabs ----
+  const tabs = [...document.querySelectorAll('.tb')];
+  if (tabs.length) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, auto, userTook = false;
+    const pick = (k, focus) => {
+      tabs.forEach((t, j) => {
+        const on = j === k, p = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; t.classList.remove('run');
+        p.hidden = !on; p.classList.toggle('act', on);
+      });
+      cur = k;
+      if (focus) tabs[k].focus();
+      if (!userTook && !reduce) { void tabs[k].offsetWidth; tabs[k].classList.add('run'); }
+    };
+    const go = () => { clearInterval(auto); if (!userTook && !reduce) auto = setInterval(() => pick((cur + 1) % tabs.length), 7000); };
+    tabs.forEach((t, j) => {
+      t.addEventListener('click', () => { userTook = true; clearInterval(auto); pick(j); });
+      t.addEventListener('keydown', e => {
+        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); userTook = true; clearInterval(auto); pick((j + d + tabs.length) % tabs.length, true); }
+      });
+    });
+    const sec = document.getElementById('sectors');
+    if ('IntersectionObserver' in window && sec) {
+      const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pick(cur); go(); } else clearInterval(auto); }), { threshold: .3 });
+      so.observe(sec);
+    }
+  }
+
   document.querySelectorAll('[data-year]').forEach(n => n.textContent = new Date().getFullYear());
 
   const f = document.getElementById('cform');
